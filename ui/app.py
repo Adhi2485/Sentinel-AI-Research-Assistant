@@ -1,9 +1,11 @@
 import streamlit as st
 import requests
 import os
+from html import escape
 
 # Backend API URL
-API_URL = "http://localhost:8000"
+API_URL = os.environ.get("SENTINEL_API_URL", "http://127.0.0.1:8000").rstrip("/")
+REQUEST_TIMEOUT = (5, 600)
 
 st.set_page_config(page_title="AI Research Assistant", page_icon="🔬", layout="wide", initial_sidebar_state="expanded")
 
@@ -146,7 +148,7 @@ with st.sidebar:
                 for file in uploaded_files:
                     files = {"file": (file.name, file, "application/pdf")}
                     try:
-                        response = requests.post(f"{API_URL}/upload_pdf", files=files)
+                        response = requests.post(f"{API_URL}/upload_pdf", files=files, timeout=REQUEST_TIMEOUT)
                         if response.status_code == 200:
                             data = response.json()
                             res = data.get("result", {})
@@ -183,7 +185,7 @@ if search_clicked:
     if query:
         with st.spinner("Analyzing cross-document context..."):
             try:
-                response = requests.post(f"{API_URL}/query", json={"query": query})
+                response = requests.post(f"{API_URL}/query", json={"query": query}, timeout=REQUEST_TIMEOUT)
                 if response.status_code == 200:
                     data = response.json()
                     
@@ -192,13 +194,13 @@ if search_clicked:
                     # Answer Container
                     st.markdown("<div class='st-emotion-cache-16txtl3'>", unsafe_allow_html=True)
                     st.markdown("<div class='answer-label'>Synthesized Response</div>", unsafe_allow_html=True)
-                    st.markdown(f"<div style='font-size: 1.1rem; line-height: 1.6; color: #334155;'>{data['answer']}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div style='font-size: 1.1rem; line-height: 1.6; color: #334155;'>{escape(data['answer'])}</div>", unsafe_allow_html=True)
                     
                     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
                     st.markdown("<div class='answer-label'>Source Citations</div>", unsafe_allow_html=True)
                     
                     if data["citations"]:
-                        citations_html = "".join([f"<span class='citation-pill'>{cit}</span>" for cit in data["citations"]])
+                        citations_html = "".join([f"<span class='citation-pill'>{escape(cit)}</span>" for cit in data["citations"]])
                         st.markdown(citations_html, unsafe_allow_html=True)
                     else:
                         st.markdown("<span style='color: #94A3B8; font-size: 0.9rem;'>No exact citations found.</span>", unsafe_allow_html=True)

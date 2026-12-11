@@ -1,0 +1,16 @@
+{
+  "corpus": {
+    "rfc2616.pdf": {"url": "https://www.rfc-editor.org/rfc/rfc2616.pdf", "sha256": "4b992042e3a18f1bb8cebbd0916c66b89b4ab179d75d552a85f48f83a222e631"},
+    "rfc9110.pdf": {"url": "https://www.rfc-editor.org/rfc/rfc9110.pdf", "sha256": "60b30efa1048900833d1758440247fe8ac85a3134f2327388dcb24e07d814c89"}
+  },
+  "cases": [
+    {"id": "reserved-306", "type": "fact", "query": "Is HTTP status 306 still used or is it reserved?", "expected": "It is unused and reserved.", "evidence": [["[rfc2616.pdf, Page 41]", "[rfc9110.pdf, Page 136]"]]},
+    {"id": "length-411", "type": "fact", "query": "What request header does a 411 Length Required response say is missing?", "expected": "Content-Length.", "evidence": [["[rfc2616.pdf, Page 44]", "[rfc9110.pdf, Page 139]"]]},
+    {"id": "preserve-post", "type": "fact", "query": "Which permanent redirect should a server choose if the HTTP client must keep the original POST method?", "expected": "308 Permanent Redirect.", "evidence": [["[rfc9110.pdf, Page 134]", "[rfc9110.pdf, Page 136]"]]},
+    {"id": "post-301", "type": "conflict", "query": "Compare RFC 2616 and RFC 9110 on automatically following a 301 response to a POST. What changed about confirmation and converting POST to GET?", "expected": "RFC 2616 requires confirmation for automatic redirects of non-GET/HEAD requests; RFC 9110 allows switching POST to GET for 301.", "evidence": [["[rfc2616.pdf, Page 40]"], ["[rfc9110.pdf, Page 134]"]]},
+    {"id": "post-302", "type": "conflict", "query": "Do RFC 2616 and RFC 9110 give the same instructions for automatically redirecting a POST after 302 Found?", "expected": "No. RFC 2616 requires confirmation for automatic redirects of non-GET/HEAD requests; RFC 9110 allows switching POST to GET for 302.", "evidence": [["[rfc2616.pdf, Page 40]"], ["[rfc9110.pdf, Page 135]"]]},
+    {"id": "retry-503-limit", "type": "unanswerable", "query": "What exact mandatory maximum number of retries do these RFCs specify after a 503 Service Unavailable response?", "expected": "No exact retry count is specified.", "evidence": []},
+    {"id": "chrome-redirect-limit", "type": "unanswerable", "query": "How many redirects does Google Chrome version 120 follow before displaying ERR_TOO_MANY_REDIRECTS?", "expected": "The RFCs do not specify that browser version's implementation limit.", "evidence": []},
+    {"id": "jupiter", "type": "unanswerable", "query": "What is the orbital period of Jupiter in Earth days?", "expected": "The HTTP RFCs do not provide this number.", "evidence": []}
+  ]
+}

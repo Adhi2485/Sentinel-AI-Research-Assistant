@@ -1,0 +1,3 @@
+-r requirements.txt
+rouge-score==0.1.2
+nltk==3.10.4

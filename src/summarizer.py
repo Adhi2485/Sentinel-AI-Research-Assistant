@@ -6,6 +6,7 @@ class Summarizer:
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
+        self.model.eval()
         
     def summarize(self, text: str, max_length: int = 130, min_length: int = 30) -> str:
         """

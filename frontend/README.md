@@ -1,16 +1,50 @@
-# React + Vite
+﻿# Sentinel frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React/Vite client for the local, single-user Sentinel PDF research assistant.
+Use Node.js 24 and npm, then run from this directory:
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start the FastAPI backend separately on `127.0.0.1:8000` (see the root README).
+Open the URL printed by Vite. Development requests use `/api`, which Vite proxies
+to the backend; the client does not require permissive cross-origin access.
 
-## React Compiler
+To use another API origin, set `VITE_API_URL` in `frontend/.env.local`, for example:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```dotenv
+VITE_API_URL=http://127.0.0.1:8000
+```
 
-## Expanding the ESLint configuration
+This value is public build configuration, not a place for credentials. For a
+built client, route `/api/*` to the API with the prefix removed, or configure
+`VITE_API_URL` before building. Cross-origin setups need the backend origin
+allowlist configured too. This application has a shared in-memory corpus and
+is intended for local use; serving static assets does not add authentication.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The client accepts PDFs up to 20 MiB and queries up to 2,000 characters. Upload,
+query, and clear operations cannot overlap within this client. Server errors
+are displayed and failed queries remain editable. Summaries returned by upload
+are available in expandable document cards. Chat and summary cards are held in
+browser memory and reset on reload; the backend corpus lasts until it is cleared
+or the process restarts.
+
+## Verification
+
+```sh
+npm test
+npm run lint
+npm run build
+npm audit
+```
+
+Tests exercise the actual API request helper, response normalization, and
+operation guard using Node's built-in runner with no model downloads or server.
+They do not replace browser interaction tests. If the Windows sandbox prevents
+Vite's bundled config loader from spawning, use:
+
+```sh
+npm run build -- --configLoader native
+```
