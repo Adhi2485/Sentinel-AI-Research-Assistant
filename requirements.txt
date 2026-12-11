@@ -1,13 +1,6 @@
-fastapi
-uvicorn
-streamlit
-PyMuPDF
-transformers
-sentence-transformers
-faiss-cpu
-torch
-pydantic
-python-multipart
-scikit-learn
-rank_bm25
-rouge-score
+# Runtime dependencies. See README.md for the tested environment.
+-r requirements-api.txt
+transformers==5.10.2
+sentence-transformers==5.6.0
+torch==2.13.0
+scikit-learn==1.8.0

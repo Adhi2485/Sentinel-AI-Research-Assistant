@@ -3,6 +3,10 @@ def chunk_text(pages_data: list[dict], chunk_size: int = 250, overlap: int = 40)
     Splits page text into overlapping word chunks.
     Preserves metadata (document name, page number) for each chunk.
     """
+    if not isinstance(chunk_size, int) or isinstance(chunk_size, bool) or chunk_size <= 0:
+        raise ValueError("chunk_size must be a positive integer")
+    if not isinstance(overlap, int) or isinstance(overlap, bool) or not 0 <= overlap < chunk_size:
+        raise ValueError("overlap must be an integer between zero and chunk_size - 1")
     chunks = []
     
     for page in pages_data:
@@ -24,6 +28,8 @@ def chunk_text(pages_data: list[dict], chunk_size: int = 250, overlap: int = 40)
                 "text": chunk_text
             })
             
+            if end_idx == len(words):
+                break
             start_idx += (chunk_size - overlap)
             
     return chunks
