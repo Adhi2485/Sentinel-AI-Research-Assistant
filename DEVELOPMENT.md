@@ -104,6 +104,10 @@ and see where the answer is supported, disputed, or missing evidence.
 - Publication review: GitHub `main` advanced to `dafe910` through PR #1. Its only
   content change reformatted the old README title. The portfolio README retains
   the plain-text title and a single top-level heading.
+- Draft PR #2 triggered GitHub CI. The initial frontend job passed its build and
+  tests but failed `npm audit`. Refreshed the lockfile within the existing package
+  ranges. A clean Windows install, all 9 frontend tests, lint, and the production
+  build passed. The refreshed audit reported zero known vulnerabilities.
 
 - Benchmark checkpoint: created `benchmarks/http-rfc-v1.json` with hash-pinned
   public PDFs, eight labeled questions and expected source pages. Added an offline
